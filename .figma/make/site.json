@@ -1,0 +1,10 @@
+{
+  "description": "Explore Aadharshila Construction’s architecture, services, and projects in Nepal, then connect with the team to plan your next build.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

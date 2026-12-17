@@ -1,0 +1,11 @@
+:root {
+  --charcoal: #242722;
+  --clay: #b28a62;
+  --sand: #e9e2d6;
+  --ivory: #f7f5f0;
+  --sage: #74776d;
+  --white: #ffffff;
+  --line: rgba(36, 39, 34, 0.17);
+  --side: clamp(1.25rem, 4vw, 5rem);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
