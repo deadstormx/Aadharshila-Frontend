@@ -1,9 +1,9 @@
 import { motion } from "framer-motion";
 import { useState, type FormEvent } from "react";
-import { Navigate, useLocation, useNavigate } from "react-router";
 import heroImage from "../../assets/images/hero.png";
-import { useAdminAuth } from "../hooks/useAdminAuth";
+import logo from "../../assets/images/logo.png";
 import { api } from "../../lib/api";
+import { useAdminAuth } from "../hooks/useAdminAuth";
 import "../styles/admin.css";
 
 interface LoginLocationState {
@@ -11,14 +11,13 @@ interface LoginLocationState {
 }
 
 export default function AdminLoginPage() {
- const [email, setEmail] = useState("");
-const [password, setPassword] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [remember, setRemember] = useState(true);
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const { isAuthenticated, login } = useAdminAuth();
-  const navigate = useNavigate();
   const location = useLocation();
 
   if (isAuthenticated) {
@@ -26,22 +25,23 @@ const [password, setPassword] = useState("");
   }
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
-  event.preventDefault();
-  setError("");
-  setSubmitting(true);
-  try {
-    await api("/auth/login", {
-      method: "POST",
-      body: JSON.stringify({ email, password, remember }),
-    });
-    login();
-    const state = location.state as LoginLocationState | null;
-    navigate(state?.from ?? "/admin/dashboard", { replace: true });
-  } catch (err) {
-    setError(err instanceof Error ? err.message : "Sign in failed");
-    setSubmitting(false);
-  }
-};
+    event.preventDefault();
+    setError("");
+    setSubmitting(true);
+
+    try {
+      await api("/auth/login", {
+        method: "POST",
+        body: JSON.stringify({ email, password, remember }),
+      });
+      login();
+      const state = location.state as LoginLocationState | null;
+      window.location.assign(state?.from ?? "/admin/dashboard");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Sign in failed");
+      setSubmitting(false);
+    }
+  };
 
   return (
     <main className="admin-login">
@@ -49,15 +49,16 @@ const [password, setPassword] = useState("");
         <img src={heroImage} alt="Aadharshila hillside project" />
         <div />
         <section>
-          <span>PRIVATE WORKSPACE / DEMO</span>
+          <span>PRIVATE WORKSPACE</span>
           <h1>
             Build with clarity.
             <br />
             <em>Manage with care.</em>
           </h1>
-          <p>A frontend demonstration of the Aadharshila content management workspace.</p>
+          <p>The Aadharshila content management workspace.</p>
         </section>
       </div>
+
       <motion.section
         className="admin-login-panel"
         initial={{ opacity: 0, x: 18 }}
@@ -65,20 +66,24 @@ const [password, setPassword] = useState("");
         transition={{ duration: 0.45 }}
       >
         <div className="admin-login-brand">
-          <span>A</span>
+          <span>
+            <img
+              src={logo}
+              alt=""
+              style={{ width: "100%", height: "100%", objectFit: "contain" }}
+            />
+          </span>
           <div>
             <strong>AADHARSHILA</strong>
             <small>CONSTRUCTION ADMIN</small>
           </div>
         </div>
+
         <div className="admin-login-form-wrap">
           <span className="admin-kicker">WELCOME BACK</span>
           <h2>Sign in to your workspace</h2>
-          <p>Use the prefilled demo credentials to explore the dashboard.</p>
-          <div className="admin-demo-notice">
-            <strong>Frontend demo only</strong>
-            <span>This login does not provide production security or server authentication.</span>
-          </div>
+          <p>Enter your admin email and password.</p>
+
           <form onSubmit={handleSubmit}>
             <label className="admin-field">
               <span>Email address</span>
@@ -87,8 +92,10 @@ const [password, setPassword] = useState("");
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
                 autoComplete="email"
+                required
               />
             </label>
+
             <label className="admin-field">
               <span>Password</span>
               <div className="admin-password">
@@ -97,12 +104,14 @@ const [password, setPassword] = useState("");
                   value={password}
                   onChange={(event) => setPassword(event.target.value)}
                   autoComplete="current-password"
+                  required
                 />
                 <button type="button" onClick={() => setShowPassword((value) => !value)}>
                   {showPassword ? "Hide" : "Show"}
                 </button>
               </div>
             </label>
+
             <div className="admin-login-options">
               <label>
                 <input
@@ -112,15 +121,21 @@ const [password, setPassword] = useState("");
                 />
                 Remember me
               </label>
-              <button type="button">Forgot password?</button>
+              <Link to="/admin/reset-password">Forgot password?</Link>
             </div>
+
             {error && <p className="admin-form-error">{error}</p>}
+
             <button className="admin-login-submit" type="submit" disabled={submitting}>
-              {submitting ? "Signing in…" : "Sign in to dashboard"} <span>{submitting ? "—" : "→"}</span>
+              {submitting ? "Signing in…" : "Sign in to dashboard"}{" "}
+              <span>{submitting ? "—" : "→"}</span>
             </button>
           </form>
         </div>
-        <small className="admin-login-foot">© {new Date().getFullYear()} Aadharshila Construction</small>
+
+        <small className="admin-login-foot">
+          © {new Date().getFullYear()} Aadharshila Construction
+        </small>
       </motion.section>
     </main>
   );

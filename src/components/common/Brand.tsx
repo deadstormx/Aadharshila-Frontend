@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import { useCompanySettingsData } from "../../hooks/useCmsData";
+import logo from "../../assets/images/logo.png";
 
 export default function Brand() {
   const [settings] = useCompanySettingsData();
@@ -11,15 +12,11 @@ export default function Brand() {
   return (
     <Link to="/" className="brand" aria-label={`${companyName} home`}>
       <span className="brand-mark">
-        {settings.logo ? (
-          <img
-            src={settings.logo}
-            alt=""
-            style={{ width: "100%", height: "100%", objectFit: "contain" }}
-          />
-        ) : (
-          primary.charAt(0)
-        )}
+              <img
+          src={logo}
+          alt=""
+          style={{ width: "100%", height: "100%", objectFit: "contain" }}
+        />
       </span>
       <span>
         <strong>{primary}</strong>

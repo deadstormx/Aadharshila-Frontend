@@ -56,6 +56,13 @@ export default function Footer() {
               Facebook ↗
             </a>
           )}
+          {settings.extraLinks
+  ?.filter((link) => link.label.trim() && /^https?:\/\//i.test(link.url.trim()))
+  .map((link) => (
+    <a key={link.id} href={link.url.trim()} target="_blank" rel="noreferrer">
+      {link.label} ↗
+    </a>
+  ))}
           <Link to="/designs">Architectural Designs</Link>
         </div>
       </div>

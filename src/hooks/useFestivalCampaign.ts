@@ -1,17 +1,12 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { initialFestivalCampaigns } from "../data/festivalThemes";
 import type { FestivalCampaign, FestivalStatus } from "../types/festival.types";
+import { CONTENT_EVENT, readContent, saveContent } from "../lib/contentStore";
 
 export const FESTIVAL_STORAGE_KEY = "aadharshila-festival-campaigns";
-const FESTIVAL_SYNC_EVENT = "aadharshila-festival-sync";
 
 function readCampaigns(): FestivalCampaign[] {
-  try {
-    const stored = window.localStorage.getItem(FESTIVAL_STORAGE_KEY);
-    return stored ? (JSON.parse(stored) as FestivalCampaign[]) : initialFestivalCampaigns;
-  } catch {
-    return initialFestivalCampaigns;
-  }
+  return readContent(FESTIVAL_STORAGE_KEY, initialFestivalCampaigns);
 }
 
 export function getCampaignWindow(campaign: FestivalCampaign) {
@@ -54,37 +49,17 @@ export function selectActiveCampaign(
 }
 
 export function useFestivalCampaigns() {
-  const [campaigns, setCampaignsState] = useState<FestivalCampaign[]>(readCampaigns);
+  const [campaigns, setState] = useState<FestivalCampaign[]>(readCampaigns);
 
   useEffect(() => {
-    const sync = () => setCampaignsState(readCampaigns());
-    const handleStorage = (event: StorageEvent) => {
-      if (event.key === FESTIVAL_STORAGE_KEY) sync();
-    };
-    window.addEventListener("storage", handleStorage);
-    window.addEventListener(FESTIVAL_SYNC_EVENT, sync);
-    return () => {
-      window.removeEventListener("storage", handleStorage);
-      window.removeEventListener(FESTIVAL_SYNC_EVENT, sync);
-    };
+    const sync = () => setState(readCampaigns());
+    window.addEventListener(CONTENT_EVENT, sync);
+    return () => window.removeEventListener(CONTENT_EVENT, sync);
   }, []);
 
   const setCampaigns = useCallback(
-    (
-      next:
-        | FestivalCampaign[]
-        | ((current: FestivalCampaign[]) => FestivalCampaign[]),
-    ) => {
-      setCampaignsState((current) => {
-        const resolved = typeof next === "function" ? next(current) : next;
-        try {
-          window.localStorage.setItem(FESTIVAL_STORAGE_KEY, JSON.stringify(resolved));
-          window.dispatchEvent(new Event(FESTIVAL_SYNC_EVENT));
-        } catch {
-          // Ignore quota errors in browser demo storage.
-        }
-        return resolved;
-      });
+    (next: FestivalCampaign[] | ((current: FestivalCampaign[]) => FestivalCampaign[])) => {
+      saveContent(FESTIVAL_STORAGE_KEY, typeof next === "function" ? next(readCampaigns()) : next);
     },
     [],
   );

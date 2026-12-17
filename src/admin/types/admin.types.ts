@@ -80,6 +80,7 @@ export interface TeamMember {
   designation: string;
   biography: string;
   image: string;
+      portfolioUrl?: string;
   order: number;
   publishStatus: PublishStatus;
   demo: boolean;
@@ -136,6 +137,7 @@ export interface CompanySettings {
   address: string;
   instagram: string;
   facebook: string;
+    extraLinks?: { id: string; label: string; url: string }[];
   metaTitle: string;
   metaDescription: string;
   adminName: string;

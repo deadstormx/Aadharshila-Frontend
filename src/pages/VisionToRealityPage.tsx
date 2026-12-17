@@ -1,10 +1,10 @@
 import { Link } from "react-router";
 import PageHero from "../components/common/PageHero";
 import DesignRealitySlider from "../components/portfolio/DesignRealitySlider";
-import { useDesignRealityComparisons } from "../hooks/usePortfolioContent";
+import { useComparisons } from "../hooks/useComparisons";
 
 export default function VisionToRealityPage() {
-  const [comparisons] = useDesignRealityComparisons();
+  const { comparisons } = useComparisons("/comparisons");
   const published = comparisons.filter((item) => item.publishStatus === "Published").sort((a, b) => a.order - b.order);
 
   return (

@@ -104,7 +104,6 @@
 
 .brand-mark {
   align-items: center;
-  border: 1px solid currentColor;
   display: flex;
   font-family: "DM Serif Display", serif;
   font-size: 1.1rem;
@@ -4638,4 +4637,79 @@ body:has(.festival-announcement) .site-header {
   .company-meaning-image img {
     height: 125vw;
   }
+}
+.whatsapp-button {
+  position: fixed;
+  right: 20px;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  z-index: 45;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #25d366;
+  color: #fff;
+  font-size: 30px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s;
+}
+
+.whatsapp-button:hover {
+  transform: scale(1.08);
+}
+.staff-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 300px));
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 3rem;
+}
+.staff-photo {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 140px 140px 8px 8px;
+  background: #e9e2d7;
+}
+.staff-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(0.7);
+  transition: transform 0.6s, filter 0.6s;
+}
+.staff-photo > span {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font: 4rem "DM Serif Display", serif;
+  color: #b18a62;
+}
+.staff-bio {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 3rem 1.2rem 1.2rem;
+  background: linear-gradient(transparent, rgba(25, 26, 23, 0.92));
+  color: #fff;
+  font-size: 0.8rem;
+  transform: translateY(100%);
+  transition: transform 0.45s ease;
+}
+.staff-card:hover img,
+.staff-card:focus img { transform: scale(1.06); filter: none; }
+.staff-card:hover .staff-bio,
+.staff-card:focus .staff-bio { transform: none; }
+.staff-card { text-align: center; }
+.staff-card h3 { margin: 1.1rem 0 0.3rem; }
+.staff-role {
+  color: #b18a62;
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+/* Phones have no hover, so show everything */
+@media (hover: none) {
+  .staff-bio { transform: none; }
+  .staff-photo img { filter: none; }
 }

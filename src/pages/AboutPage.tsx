@@ -3,6 +3,7 @@ import courtyardImage from "../assets/images/courtyard.png";
 import PageHero from "../components/common/PageHero";
 import { useTeamData, useWebsiteContentData } from "../hooks/useCmsData";
 import CompanyMeaningSection from "../sections/about/CompanyMeaningSection";
+import TeamSection from "../sections/about/TeamSection";
 
 export default function AboutPage() {
   const [content] = useWebsiteContentData();
@@ -72,35 +73,7 @@ export default function AboutPage() {
         </div>
       </section>
       <CompanyMeaningSection />
-      {publishedTeam.length > 0 && (
-        <section className="team-section section">
-          <div className="section-heading">
-            <p className="eyebrow">THE PEOPLE / 02</p>
-            <h2>A coordinated team, around one table.</h2>
-          </div>
-          <div className="team-grid">
-            {publishedTeam.map((member, index) => (
-              <div className="team-member" key={member.id}>
-                <div className="team-placeholder">
-                  {member.image ? (
-                    <img
-                      src={member.image}
-                      alt={member.name}
-                      style={{ width: "100%", height: "100%", objectFit: "cover" }}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  ) : (
-                    <span>Portrait {String(index + 1).padStart(2, "0")}</span>
-                  )}
-                </div>
-                <h3>{member.name}</h3>
-                <p>{member.designation}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
+      <TeamSection team={publishedTeam} />
       <section className="values-band">
         {values.map((value, index) => (
           <div key={value}>

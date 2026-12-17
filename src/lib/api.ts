@@ -2,7 +2,7 @@ export async function api(path: string, options: RequestInit = {}) {
   const res = await fetch(`${import.meta.env.VITE_API_URL}/api${path}`, {
     ...options,
     credentials: "include",
-    headers: { "Content-Type": "application/json" },
+   headers: options.body instanceof FormData ? undefined : { "Content-Type": "application/json" },
   });
 
   if (res.status === 401 && path !== "/auth/login") {

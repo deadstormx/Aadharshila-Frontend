@@ -5,6 +5,7 @@ import FestivalAnnouncementBar from "../components/festivals/FestivalAnnouncemen
 import Footer from "../components/navigation/Footer";
 import MainNavbar from "../components/navigation/MainNavbar";
 import { useCompanySettingsData } from "../hooks/useCmsData";
+import WhatsAppButton from "../components/common/WhatsAppButton";
 
 export default function MainLayout() {
   const { pathname } = useLocation();
@@ -32,6 +33,7 @@ export default function MainLayout() {
         <RouteTransition />
       </main>
       <Footer />
+      <WhatsAppButton />
       <ScrollRestoration />
     </>
   );

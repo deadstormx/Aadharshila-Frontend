@@ -51,7 +51,6 @@
 
 .admin-brand-mark {
   align-items: center;
-  border: 1px solid var(--admin-accent);
   color: var(--admin-accent);
   display: flex;
   flex: 0 0 38px;
@@ -2143,7 +2142,6 @@
 
 .admin-login-brand > span {
   align-items: center;
-  border: 1px solid var(--admin-ink);
   display: flex;
   font-family: "DM Serif Display", serif;
   font-size: 19px;

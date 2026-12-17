@@ -16,6 +16,7 @@ function lazyRoute(loader: () => Promise<{ default: ComponentType }>) {
 
 const AdminLayout = lazyRoute(() => import("../admin/layouts/AdminLayout"));
 const AdminLoginPage = lazyRoute(() => import("../admin/pages/AdminLoginPage"));
+const AdminResetPasswordPage = lazyRoute(() => import("../admin/pages/AdminResetPasswordPage"));
 const AdminDashboardPage = lazyRoute(() => import("../admin/pages/AdminDashboardPage"));
 const AdminProjectsPage = lazyRoute(() => import("../admin/pages/AdminProjectsPage"));
 const AdminCreateProjectPage = lazyRoute(() => import("../admin/pages/AdminCreateProjectPage"));
@@ -67,6 +68,10 @@ const routes: RouteObject[] = [
   {
     path: "/admin/login",
     Component: AdminLoginPage,
+  },
+  {
+    path: "/admin/reset-password",
+    Component: AdminResetPasswordPage,
   },
   {
     path: "/admin",

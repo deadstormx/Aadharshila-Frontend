@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { NavLink } from "react-router";
 import type { AdminNavItem } from "../types/admin.types";
+import logo from "../../assets/images/logo.png";
 
 const navigation: AdminNavItem[] = [
   { label: "Overview", to: "/admin/dashboard", icon: "OV" },
@@ -37,7 +38,9 @@ export default function AdminSidebar({ open, collapsed, onClose }: AdminSidebarP
         transition={{ duration: 0.22 }}
       >
         <div className="admin-brand">
-          <span className="admin-brand-mark">A</span>
+          <span className="admin-brand-mark">
+  <img src={logo} alt="" style={{ width: "100%", height: "100%", objectFit: "contain" }} />
+</span>
           <span className="admin-brand-copy">
             <strong>AADHARSHILA</strong>
             <small>ADMIN CONSOLE</small>
