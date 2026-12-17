@@ -1,0 +1,14 @@
+export async function api(path: string, options: RequestInit = {}) {
+  const res = await fetch(`${import.meta.env.VITE_API_URL}/api${path}`, {
+    ...options,
+    credentials: "include",
+    headers: { "Content-Type": "application/json" },
+  });
+
+  if (res.status === 401 && path !== "/auth/login") {
+    window.localStorage.removeItem("aadharshila-demo-admin-auth");
+    window.location.assign("/admin/login");
+  }
+  if (!res.ok) throw new Error((await res.json().catch(() => null))?.message ?? "Request failed");
+  return res.json();
+}

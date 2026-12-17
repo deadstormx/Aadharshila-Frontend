@@ -3,6 +3,7 @@ import { useState, type FormEvent } from "react";
 import { Navigate, useLocation, useNavigate } from "react-router";
 import heroImage from "../../assets/images/hero.png";
 import { useAdminAuth } from "../hooks/useAdminAuth";
+import { api } from "../../lib/api";
 import "../styles/admin.css";
 
 interface LoginLocationState {
@@ -10,8 +11,8 @@ interface LoginLocationState {
 }
 
 export default function AdminLoginPage() {
-  const [email, setEmail] = useState("admin@aadharshila.demo");
-  const [password, setPassword] = useState("demo1234");
+ const [email, setEmail] = useState("");
+const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [remember, setRemember] = useState(true);
   const [error, setError] = useState("");
@@ -24,19 +25,23 @@ export default function AdminLoginPage() {
     return <Navigate to="/admin/dashboard" replace />;
   }
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    if (!email.includes("@") || password.length < 6) {
-      setError("Enter a valid email and a password of at least six characters.");
-      return;
-    }
-    setSubmitting(true);
-    window.setTimeout(() => {
-      login();
-      const state = location.state as LoginLocationState | null;
-      navigate(state?.from ?? "/admin/dashboard", { replace: true });
-    }, 450);
-  };
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+  event.preventDefault();
+  setError("");
+  setSubmitting(true);
+  try {
+    await api("/auth/login", {
+      method: "POST",
+      body: JSON.stringify({ email, password, remember }),
+    });
+    login();
+    const state = location.state as LoginLocationState | null;
+    navigate(state?.from ?? "/admin/dashboard", { replace: true });
+  } catch (err) {
+    setError(err instanceof Error ? err.message : "Sign in failed");
+    setSubmitting(false);
+  }
+};
 
   return (
     <main className="admin-login">

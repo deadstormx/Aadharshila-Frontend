@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
-import { useCompanySettingsData, useInquiriesData } from "../../hooks/useCmsData";
+import { useCompanySettingsData } from "../../hooks/useCmsData";
+import { useInquiries } from "../../hooks/useInquiries";
 import { useAdminAuth } from "../hooks/useAdminAuth";
 
 interface AdminHeaderProps {
@@ -12,7 +13,7 @@ export default function AdminHeader({ onMenuClick, onCollapseClick }: AdminHeade
   const [profileOpen, setProfileOpen] = useState(false);
   const navigate = useNavigate();
   const { logout } = useAdminAuth();
-  const [inquiries] = useInquiriesData();
+ const { inquiries } = useInquiries();
   const [settings] = useCompanySettingsData();
 
   const newInquiriesCount = inquiries.filter((item) => item.status === "New").length;

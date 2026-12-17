@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { useInquiriesData } from "../../hooks/useCmsData";
+import { useInquiries } from "../../hooks/useInquiries";
 import AdminDataTable from "../components/AdminDataTable";
 import AdminModal from "../components/AdminModal";
 import StatusBadge from "../components/StatusBadge";
@@ -16,7 +16,7 @@ const statuses: Array<"All statuses" | InquiryStatus> = [
 ];
 
 export default function AdminInquiriesPage() {
-  const [inquiries, setInquiries] = useInquiriesData();
+  const { inquiries, updateStatus: saveStatus, remove } = useInquiries();
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState<(typeof statuses)[number]>("All statuses");
   const [selected, setSelected] = useState<AdminInquiry | null>(null);
@@ -32,14 +32,16 @@ export default function AdminInquiriesPage() {
     [inquiries, search, status],
   );
 
-  const updateStatus = (inquiryStatus: InquiryStatus) => {
-    if (!selected) return;
-    setInquiries((current) =>
-      current.map((item) => (item.id === selected.id ? { ...item, status: inquiryStatus } : item)),
-    );
+const updateStatus = async (inquiryStatus: InquiryStatus) => {
+  if (!selected) return;
+  try {
+    await saveStatus(selected.id, inquiryStatus);
     setSelected({ ...selected, status: inquiryStatus });
     notifyAdmin(`Inquiry marked ${inquiryStatus}.`);
-  };
+  } catch {
+    notifyAdmin("Could not update the inquiry.", "warning");
+  }
+};
 
   const columns: AdminTableColumn<AdminInquiry>[] = [
     {
@@ -179,18 +181,21 @@ export default function AdminInquiriesPage() {
       <AdminModal
         open={deleting !== null}
         title={`Delete inquiry from ${deleting?.customerName ?? "client"}?`}
-        description="This removes the inquiry from browser storage."
+        description="This permanently deletes the inquiry."
         confirmLabel="Delete inquiry"
         tone="danger"
         onClose={() => setDeleting(null)}
-        onConfirm={() => {
-          if (deleting) {
-            setInquiries((current) => current.filter((item) => item.id !== deleting.id));
-            if (selected?.id === deleting.id) setSelected(null);
-          }
-          setDeleting(null);
-          notifyAdmin("Inquiry deleted.", "warning");
-        }}
+       onConfirm={async () => {
+  if (!deleting) return;
+  try {
+    await remove(deleting.id);
+    if (selected?.id === deleting.id) setSelected(null);
+    notifyAdmin("Inquiry deleted.", "warning");
+  } catch {
+    notifyAdmin("Could not delete the inquiry.", "warning");
+  }
+  setDeleting(null);
+}}
       />
     </div>
   );

@@ -4,9 +4,9 @@ import AdminDataTable from "../components/AdminDataTable";
 import DashboardStatCard from "../components/DashboardStatCard";
 import StatusBadge from "../components/StatusBadge";
 import { useBlogPosts } from "../../hooks/useBlogData";
+import { useInquiries } from "../../hooks/useInquiries";
 import {
   useCompanySettingsData,
-  useInquiriesData,
   useProgressUpdatesData,
   useProjectsData,
   useServicesData,
@@ -19,7 +19,7 @@ export default function AdminDashboardPage() {
   const [progressUpdates] = useProgressUpdatesData();
   const [services] = useServicesData();
   const [testimonials] = useTestimonialsData();
-  const [inquiries] = useInquiriesData();
+  const { inquiries } = useInquiries();
   const [blogs] = useBlogPosts();
   const [settings] = useCompanySettingsData();
 
