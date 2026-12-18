@@ -55,6 +55,7 @@ export interface AdminTestimonial {
   projectType: string;
   feedback: string;
   photo: string;
+    location?: string;
   publishStatus: PublishStatus;
   verified: boolean;
   demo: boolean;

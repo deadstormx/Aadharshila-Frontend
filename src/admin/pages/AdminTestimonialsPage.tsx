@@ -12,6 +12,7 @@ const emptyTestimonial: AdminTestimonial = {
   projectType: "",
   feedback: "",
   photo: "",
+    location: "",
   publishStatus: "Draft",
   verified: false,
   demo: false,
@@ -148,6 +149,17 @@ export default function AdminTestimonialsPage() {
             </div>
             <label className="admin-field">
               <span>Client feedback</span>
+              <div className="admin-form-grid">
+  <label className="admin-field">
+    <span>Project location</span>
+    <input
+      placeholder="Budhanilkantha, Kathmandu"
+      value={editing.location ?? ""}
+      onChange={(event) => setEditing({ ...editing, location: event.target.value })}
+    />
+  </label>
+ 
+</div>
               <textarea
                 rows={5}
                 value={editing.feedback}
