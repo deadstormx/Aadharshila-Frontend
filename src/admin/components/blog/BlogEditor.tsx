@@ -1,5 +1,7 @@
 import { useRef, type ChangeEvent, type FormEvent } from "react";
 import type { BlogImage, BlogPost } from "../../../types/blog.types";
+import { api } from "../../../lib/api";
+import { shrinkImage } from "../../../lib/shrinkImage";
 
 interface BlogEditorProps {
   post: BlogPost;
@@ -20,29 +22,40 @@ export default function BlogEditor({ post, onChange }: BlogEditorProps) {
     if (url) runCommand("createLink", url);
   };
 
-  const addImage = (event: ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result !== "string") return;
-      const safeName = file.name.replace(/[<>"']/g, "");
-      const image: BlogImage = { url: reader.result, alt: safeName, caption: "" };
-      editorRef.current?.focus();
-      document.execCommand(
-        "insertHTML",
-        false,
-        `<figure><img src="${reader.result}" alt="${safeName}"><figcaption>${safeName}</figcaption></figure>`,
-      );
-      onChange({
-        ...post,
-        bodyHtml: editorRef.current?.innerHTML ?? post.bodyHtml,
-        inlineImages: [...post.inlineImages, image],
-      });
-    };
-    reader.readAsDataURL(file);
-    event.target.value = "";
-  };
+  const addImage = async (event: ChangeEvent<HTMLInputElement>) => {
+  const file = event.target.files?.[0];
+  event.target.value = "";
+  if (!file) return;
+
+  try {
+    const dataUrl = await new Promise<string>((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result));
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+
+    const body = new FormData();
+    body.append("image", await shrinkImage(dataUrl));
+    const { url } = await api("/comparisons/image", { method: "POST", body });
+
+    const safeName = file.name.replace(/[<>"']/g, "");
+    const image: BlogImage = { url, alt: safeName, caption: "" };
+    editorRef.current?.focus();
+    document.execCommand(
+      "insertHTML",
+      false,
+      `<figure><img src="${url}" alt="${safeName}"><figcaption>${safeName}</figcaption></figure>`,
+    );
+    onChange({
+      ...post,
+      bodyHtml: editorRef.current?.innerHTML ?? post.bodyHtml,
+      inlineImages: [...post.inlineImages, image],
+    });
+  } catch {
+    window.alert("Could not upload the image. Please try again.");
+  }
+};
 
   const updateImage = (index: number, image: BlogImage) =>
     onChange({
