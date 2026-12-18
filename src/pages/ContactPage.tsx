@@ -68,26 +68,37 @@ export default function ContactPage() {
         </div>
         <ContactForm />
       </section>
-      <section className="map-placeholder">
-        <div>
-          <span>AADHARSHILA CONSTRUCTION</span>
-          <strong>{address.toUpperCase()}</strong>
-          {content.mapsUrl ? (
-            <p>
-              <a
-                href={content.mapsUrl}
-                target="_blank"
-                rel="noreferrer"
-                style={{ textDecoration: "underline", textUnderlineOffset: "4px" }}
-              >
-                Open studio location in Google Maps ↗
-              </a>
-            </p>
-          ) : (
-            <p>Architecture, engineering and house building across Nepal.</p>
-          )}
-        </div>
-      </section>
+     <section className="contact-map">
+  <iframe
+    title={`Map showing ${address}`}
+    src={
+      content.mapsUrl?.includes("google.com/maps/embed")
+        ? content.mapsUrl
+        : `https://www.google.com/maps?q=${encodeURIComponent(address)}&output=embed`
+    }
+    loading="lazy"
+    referrerPolicy="no-referrer-when-downgrade"
+    allowFullScreen
+  />
+  <div className="contact-map-card">
+    <span>VISIT THE STUDIO</span>
+    <strong>{address}</strong>
+    <div>
+      <a
+        href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(address)}`}
+        target="_blank"
+        rel="noreferrer"
+      >
+        Get directions ↗
+      </a>
+      {content.mapsUrl && !content.mapsUrl.includes("/maps/embed") && (
+        <a href={content.mapsUrl} target="_blank" rel="noreferrer">
+          Open in Google Maps ↗
+        </a>
+      )}
+    </div>
+  </div>
+</section>
     </>
   );
 }
