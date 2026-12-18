@@ -4,6 +4,7 @@ import PageHero from "../components/common/PageHero";
 import { useTeamData, useWebsiteContentData } from "../hooks/useCmsData";
 import CompanyMeaningSection from "../sections/about/CompanyMeaningSection";
 import TeamSection from "../sections/about/TeamSection";
+import StatisticsSection from "../sections/homepage/StatisticsSection";
 
 export default function AboutPage() {
   const [content] = useWebsiteContentData();
@@ -73,6 +74,7 @@ export default function AboutPage() {
         </div>
       </section>
       <CompanyMeaningSection />
+      <StatisticsSection />
       <TeamSection team={publishedTeam} />
       <section className="values-band">
         {values.map((value, index) => (

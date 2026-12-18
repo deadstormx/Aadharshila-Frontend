@@ -1,42 +1,39 @@
-import Reveal from "../../components/animations/Reveal";
-import { useServicesData } from "../../hooks/useCmsData";
-import { useConstructionProjects, useOngoingProjects } from "../../hooks/usePortfolioContent";
+import { motion, useReducedMotion } from "framer-motion";
+import CountUp from "../../components/common/CountUp";
+import { useCompanySettingsData } from "../../hooks/useCmsData";
 
 export default function StatisticsSection() {
-  const [constructionProjects] = useConstructionProjects();
-  const [ongoingProjects] = useOngoingProjects();
-  const [services] = useServicesData();
+  const [settings] = useCompanySettingsData();
+  const reduced = useReducedMotion();
+  const items = (settings.achievements ?? []).filter((item) => item.label.trim() && item.value > 0);
 
-  const verifiedCompleted = constructionProjects.filter(
-    (item) => item.publishStatus === "Published" && item.verified && item.images.length > 0,
-  ).length;
-  const verifiedOngoing = ongoingProjects.filter(
-    (item) => item.publishStatus === "Published" && item.verified && item.images.length > 0,
-  ).length;
-
-  // Hide metrics band until verified construction records are published in the CMS.
-  if (verifiedCompleted === 0 && verifiedOngoing === 0) return null;
-
-  const publishedServices = services.filter((item) => item.publishStatus === "Published").length;
-
-  const statistics = [
-    { value: String(verifiedCompleted).padStart(2, "0"), label: "Completed Construction", note: "Verified projects" },
-    { value: String(verifiedOngoing).padStart(2, "0"), label: "Ongoing Sites", note: "Active progress" },
-    { value: String(publishedServices).padStart(2, "0"), label: "Core Disciplines", note: "Integrated services" },
-    { value: "06", label: "Process Stages", note: "Concept to handover" },
-  ];
+  if (items.length === 0) return null;
 
   return (
-    <section className="stats-section">
-      <Reveal className="stats-grid">
-        {statistics.map((item) => (
-          <div className="stat" key={item.label}>
-            <strong>{item.value}</strong>
-            <span>{item.label}</span>
-            <small>{item.note}</small>
-          </div>
-        ))}
-      </Reveal>
+    <section className="achievements">
+      <div className="achievements-inner">
+        <p className="eyebrow">OUR JOURNEY SO FAR</p>
+        <h2>
+          Numbers built on <em>trust.</em>
+        </h2>
+
+        <div className="achievements-grid">
+          {items.map((item, index) => (
+            <motion.div
+              className="achievement"
+              key={item.id}
+              initial={reduced ? false : { opacity: 0, y: 36 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.4 }}
+              transition={{ duration: 0.7, delay: index * 0.12, ease: "easeOut" }}
+            >
+          
+              <CountUp value={item.value} suffix={item.suffix} />
+              <span className="achievement-label">{item.label}</span>
+            </motion.div>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }

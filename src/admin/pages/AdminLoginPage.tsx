@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { useState, type FormEvent } from "react";
+import { Link, Navigate, useLocation } from "react-router"; 
 import heroImage from "../../assets/images/hero.png";
 import logo from "../../assets/images/logo.png";
 import { api } from "../../lib/api";

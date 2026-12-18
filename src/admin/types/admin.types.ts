@@ -138,6 +138,7 @@ export interface CompanySettings {
   instagram: string;
   facebook: string;
     extraLinks?: { id: string; label: string; url: string }[];
+      achievements?: { id: string; value: number; suffix: string; label: string }[];
   metaTitle: string;
   metaDescription: string;
   adminName: string;

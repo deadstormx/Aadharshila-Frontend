@@ -4713,3 +4713,85 @@ body:has(.festival-announcement) .site-header {
   .staff-bio { transform: none; }
   .staff-photo img { filter: none; }
 }
+.stats-grid.counters {
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+.stats-section > .eyebrow {
+  margin-bottom: 2rem;
+}
+.achievements {
+  position: relative;
+  overflow: hidden;
+  background: var(--sand);
+  color: var(--charcoal);
+  padding: clamp(4.5rem, 9vw, 8rem) var(--side);
+  border-top: 3px solid var(--clay);
+  text-align: center;
+}
+.achievements::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 85% 0%, rgba(178, 138, 98, 0.22), transparent 55%),
+    radial-gradient(circle at 0% 100%, rgba(255, 255, 255, 0.6), transparent 50%);
+  pointer-events: none;
+}
+.achievements-inner {
+  position: relative;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.achievements .eyebrow {
+  color: var(--clay);
+}
+.achievements h2 {
+  margin: 0.8rem 0 3.5rem;
+  font-family: "DM Serif Display", serif;
+  font-size: clamp(2rem, 4.5vw, 3.6rem);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--charcoal);
+}
+.achievements h2 em {
+  color: var(--clay);
+}
+.achievements-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3rem 0;
+}
+.achievement {
+  flex: 1 1 220px;
+  max-width: 320px;
+  padding: 0.5rem 1.5rem;
+}
+.achievement + .achievement {
+  border-left: 1px solid rgba(36, 39, 34, 0.18);
+}
+.achievement strong {
+  display: block;
+  margin-bottom: 1rem;
+  font-family: "DM Serif Display", serif;
+  font-size: clamp(3.4rem, 6.5vw, 5.5rem);
+  font-weight: 400;
+  line-height: 1;
+  color: var(--charcoal);
+  font-variant-numeric: tabular-nums;
+}
+.count-suffix {
+  color: var(--clay);
+}
+.achievement-label {
+  display: block;
+  color: var(--sage);
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+@media (max-width: 700px) {
+  .achievement + .achievement {
+    border-left: 0;
+  }
+}
