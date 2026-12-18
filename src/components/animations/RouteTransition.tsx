@@ -19,7 +19,7 @@ const revealSelector = [
   ".blog-article-header > *",
   ".blog-article-hero",
   ".blog-reading-layout > *",
-  ".image-cta > img",
+  // ".image-cta > img",
 ].join(",");
 
 export default function RouteTransition() {

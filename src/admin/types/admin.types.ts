@@ -112,6 +112,7 @@ export interface WebsiteContent {
   heroHeading: string;
   heroDescription: string;
   heroImage: string;
+    ctaImage?: string;
   heroCta: string;
   introHeading: string;
   introDescription: string;

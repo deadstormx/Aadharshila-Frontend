@@ -24,12 +24,13 @@ export default function AdminWebsiteContentPage() {
     notifyAdmin(`${tab} content saved and published locally.`);
   };
 
-  const updateHeroImage = (event: ChangeEvent<HTMLInputElement>) => {
+ const pickImage =
+  (field: "heroImage" | "ctaImage") => (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (!file) return;
     const reader = new FileReader();
     reader.onload = () => {
-      if (typeof reader.result === "string") update("heroImage", reader.result);
+      if (typeof reader.result === "string") update(field, reader.result);
     };
     reader.readAsDataURL(file);
   };
@@ -105,13 +106,28 @@ export default function AdminWebsiteContentPage() {
                   <img src={draft.heroImage} alt="Current hero preview" />
                   <div>
                     <strong>Hero background image</strong>
-                    <small>Current architectural hero • Stored in browser storage.</small>
+                  <small>Main image at the top of the homepage.</small>
                   </div>
                   <label>
-                    <input type="file" accept="image/*" onChange={updateHeroImage} />
+                    <input type="file" accept="image/*" onChange={pickImage("heroImage")} />
                     Replace
                   </label>
                 </div>
+                <div className="admin-content-image-placeholder">
+  {draft.ctaImage && <img src={draft.ctaImage} alt="Contact banner preview" />}
+  <div>
+    <strong>Contact banner background</strong>
+    <small>
+      {draft.ctaImage
+        ? "Photo behind “Have a Vision? Let's Build It Together.”"
+        : "Using the default photo. Replace it with one of your own projects."}
+    </small>
+  </div>
+  <label>
+    <input type="file" accept="image/*" onChange={pickImage("ctaImage")} />
+    Replace
+  </label>
+</div>
               </section>
               <section className="admin-panel admin-form-section">
                 <div className="admin-form-section-head">

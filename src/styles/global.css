@@ -1096,7 +1096,6 @@
     .detail-gallery > img,
     .blog-article-hero,
     .featured-blog-image,
-    .image-cta > img
   ) {
   clip-path: inset(0 0 100% 0);
   transform: translateY(0);
@@ -5100,4 +5099,14 @@ body:has(.festival-announcement) .site-header {
 }
 .contact-map-card a:hover {
   color: var(--clay);
+}
+.reveal.image-cta-content {
+  transform: translate(-50%, -50%);
+}
+
+.image-cta {
+  margin: clamp(2rem, 5vw, 4rem) var(--side) clamp(3.5rem, 7vw, 6rem);
+  border-radius: 28px;
+  min-height: clamp(480px, 55vw, 640px);
+  box-shadow: 0 30px 70px rgba(36, 39, 34, 0.22);
 }

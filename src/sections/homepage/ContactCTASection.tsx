@@ -1,12 +1,14 @@
 import mixedUseImage from "../../assets/images/mixed-use.png";
 import Reveal from "../../components/animations/Reveal";
 import ButtonLink from "../../components/common/ButtonLink";
+import { useWebsiteContentData } from "../../hooks/useCmsData";
 
 export default function ContactCTASection() {
+  const [content] = useWebsiteContentData();
   return (
     <section className="image-cta">
       <img
-        src={mixedUseImage}
+        src={content.ctaImage || mixedUseImage}
         alt="Contemporary planted building in Kathmandu"
         loading="lazy"
         decoding="async"
