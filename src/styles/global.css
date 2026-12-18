@@ -4795,3 +4795,131 @@ body:has(.festival-announcement) .site-header {
     border-left: 0;
   }
 }
+.voices {
+  padding: clamp(4rem, 9vw, 8rem) 0;
+  background: var(--ivory);
+  overflow: hidden;
+}
+.voices-heading {
+  padding: 0 var(--side);
+  margin-bottom: 3.5rem;
+  text-align: center;
+}
+.voices-heading .eyebrow {
+  color: var(--clay);
+}
+.voices-heading h2 {
+  margin-top: 0.8rem;
+  font-family: "DM Serif Display", serif;
+  font-size: clamp(2rem, 4.5vw, 3.4rem);
+  font-weight: 400;
+  line-height: 1.1;
+}
+.voices-heading h2 em {
+  color: var(--clay);
+}
+.voices-marquee {
+  overflow: hidden;
+  padding: 1.5rem 0 2.5rem;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.voices-track {
+  display: flex;
+  width: max-content;
+  gap: 1.5rem;
+  animation: voices-scroll var(--duration, 60s) linear infinite;
+}
+.voices-marquee:hover .voices-track,
+.voices-marquee:focus-within .voices-track,
+.voices-marquee:active .voices-track {
+  animation-play-state: paused;
+}
+@keyframes voices-scroll {
+  to {
+    transform: translateX(calc(-50% - 0.75rem));
+  }
+}
+.voice-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.8rem;
+  flex: 0 0 min(380px, 82vw);
+  margin: 0;
+  padding: 2.4rem 2rem 1.8rem;
+  border: 1px solid rgba(36, 39, 34, 0.08);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(36, 39, 34, 0.06);
+  transition: transform 0.4s var(--ease), box-shadow 0.4s;
+}
+.voice-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 44px rgba(36, 39, 34, 0.14);
+}
+.voice-mark {
+  position: absolute;
+  top: 0.4rem;
+  left: 1.6rem;
+  color: var(--clay);
+  font-family: "DM Serif Display", serif;
+  font-size: 4.5rem;
+  line-height: 1;
+  opacity: 0.35;
+}
+.voice-card blockquote {
+  margin: 1.2rem 0 0;
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: var(--charcoal);
+  display: -webkit-box;
+  -webkit-line-clamp: 6;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.voice-card figcaption {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+}
+.voice-avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 52px;
+  height: 52px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--sand);
+  color: var(--clay);
+  font-family: "DM Serif Display", serif;
+  font-size: 1.4rem;
+  box-shadow: 0 0 0 3px #fff, 0 0 0 4px var(--clay);
+}
+.voice-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.voice-card strong,
+.voice-card small {
+  display: block;
+}
+.voice-card small {
+  margin-top: 0.2rem;
+  color: var(--sage);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+}
+@media (prefers-reduced-motion: reduce) {
+  .voices-track {
+    animation: none;
+  }
+  .voices-marquee {
+    overflow-x: auto;
+  }
+}
