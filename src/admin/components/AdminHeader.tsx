@@ -17,7 +17,7 @@ export default function AdminHeader({ onMenuClick, onCollapseClick }: AdminHeade
   const [settings] = useCompanySettingsData();
 
   const newInquiriesCount = inquiries.filter((item) => item.status === "New").length;
-  const adminName = settings.adminName || "Demo Admin";
+  const adminName = settings.adminName || "Admin";
   const initials = adminName
     .split(" ")
     .map((part) => part[0])

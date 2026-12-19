@@ -63,7 +63,7 @@ export default function AdminImageUploader({
         <input type="file" accept="image/*" multiple={multiple} onChange={handleFiles} />
         <span>+</span>
         <strong>Upload {multiple ? "project images" : "an image"}</strong>
-        <small>PNG or JPG • Local demo preview only</small>
+        <small>PNG, JPG or WebP • Compressed automatically</small>
       </label>
       {images.length > 0 && (
         <div className="admin-image-grid">

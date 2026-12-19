@@ -203,7 +203,7 @@ export default function AdminServicesPage() {
       <AdminModal
         open={deleting !== null}
         title={`Delete ${deleting?.title ?? "service"}?`}
-        description="This removes the service from the local demo list."
+        description="This cannot be undone."
         confirmLabel="Delete service"
         tone="danger"
         onClose={() => setDeleting(null)}

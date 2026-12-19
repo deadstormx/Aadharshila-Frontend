@@ -141,7 +141,7 @@ export default function AdminProjectsPage() {
       featuredProjectIds: current.featuredProjectIds.filter((id) => id !== deletedId),
     }));
     setDeleteProject(null);
-    notifyAdmin("Project deleted from demo data.", "warning");
+    notifyAdmin("Project deleted.", "warning");
   };
 
   return (
@@ -232,7 +232,7 @@ export default function AdminProjectsPage() {
       <AdminModal
         open={deleteProject !== null}
         title={`Delete ${deleteProject?.title ?? "project"}?`}
-        description="This removes the item from this local demo workspace. The action cannot be undone."
+        description="This cannot be undone."
         confirmLabel="Delete project"
         tone="danger"
         onClose={() => setDeleteProject(null)}

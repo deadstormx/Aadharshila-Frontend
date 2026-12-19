@@ -126,7 +126,6 @@ export default function AdminBlogsPage() {
         <div><span className="admin-kicker">JOURNAL MANAGEMENT</span><h1>Blog management</h1><p>Create, publish and organise architecture journal content.</p></div>
         <div className="admin-heading-actions"><Link className="admin-button secondary" to="/admin/blogs/categories">Manage categories</Link><Link className="admin-button primary" to="/admin/blogs/create">+ Create blog</Link></div>
       </div>
-      <div className="admin-demo-strip"><strong>Frontend publishing demo</strong><span>Publishing updates the public journal in this browser through localStorage.</span></div>
       <section className="admin-stats admin-blog-stats">
         <DashboardStatCard label="Total blogs" value={posts.length} detail="All content" code="BL" />
         <DashboardStatCard label="Published" value={published} detail="Visible publicly" code="PB" delay={0.03} />
@@ -168,7 +167,7 @@ export default function AdminBlogsPage() {
           <button disabled={page === pageCount} onClick={() => setPage((value) => value + 1)}>Next →</button>
         </div>
       </section>
-      <AdminModal open={deleting !== null} title={`Delete ${deleting?.title ?? "article"}?`} description="This permanently removes the article from the local demo journal." confirmLabel="Delete article" tone="danger" onClose={() => setDeleting(null)} onConfirm={() => { if (deleting) setPosts(posts.filter((item) => item.id !== deleting.id)); setDeleting(null); notifyAdmin("Article deleted.", "warning"); }} />
+      <AdminModal open={deleting !== null} title={`Delete ${deleting?.title ?? "article"}?`} description="This cannot be undone." confirmLabel="Delete article" tone="danger" onClose={() => setDeleting(null)} onConfirm={() => { if (deleting) setPosts(posts.filter((item) => item.id !== deleting.id)); setDeleting(null); notifyAdmin("Article deleted.", "warning"); }} />
     </div>
   );
 }

@@ -78,11 +78,6 @@ export default function AdminFestivalManagerPage() {
         </div>
       </div>
 
-      <div className="admin-demo-strip warning">
-        <strong>Frontend demonstration</strong>
-        <span>Campaigns are stored in this browser. Reliable scheduled publishing will be connected to the future backend.</span>
-      </div>
-
       <section className="admin-stats festival-admin-stats">
         <DashboardStatCard label="Total campaigns" value={campaigns.length} detail="Local campaign records" code="TC" />
         <DashboardStatCard label="Active campaign" value={active ? 1 : 0} detail={active?.festivalName ?? "No live campaign"} code="AC" />
@@ -130,7 +125,7 @@ export default function AdminFestivalManagerPage() {
       <AdminModal
         open={pendingDelete !== null}
         title={`Delete ${pendingDelete?.festivalName ?? "campaign"}?`}
-        description="This removes the campaign from local demo storage and cannot be undone."
+        description="This cannot be undone."
         confirmLabel="Delete campaign"
         tone="danger"
         onClose={() => setPendingDelete(null)}

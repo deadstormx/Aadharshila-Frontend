@@ -6,6 +6,7 @@ import Footer from "../components/navigation/Footer";
 import MainNavbar from "../components/navigation/MainNavbar";
 import { useCompanySettingsData } from "../hooks/useCmsData";
 import WhatsAppButton from "../components/common/WhatsAppButton";
+import SeoManager from "../components/common/SeoManager";
 
 export default function MainLayout() {
   const { pathname } = useLocation();
@@ -34,6 +35,7 @@ export default function MainLayout() {
       </main>
       <Footer />
       <WhatsAppButton />
+      <SeoManager />
       <ScrollRestoration />
     </>
   );

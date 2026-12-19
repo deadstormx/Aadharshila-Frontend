@@ -65,7 +65,7 @@ export default function AdminWebsiteContentPage() {
             <strong>Synced locally</strong>
             <p>
               Saved changes immediately update the public Homepage, About, Contact, and Footer
-              sections in this browser.
+              sections on the public website.
             </p>
           </div>
         </aside>
@@ -307,7 +307,7 @@ export default function AdminWebsiteContentPage() {
             </section>
           )}
           <div className="admin-sticky-save">
-            <span>Changes sync directly with public pages in this browser.</span>
+            <span>Changes sync directly with public pages on the public website.</span>
             <button className="admin-button primary" type="submit">
               Save {tab.toLowerCase()} content
             </button>

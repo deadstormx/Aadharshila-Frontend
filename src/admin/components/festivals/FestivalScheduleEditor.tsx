@@ -18,13 +18,10 @@ export default function FestivalScheduleEditor({
           <p>Date-based visibility is evaluated while the website is open.</p>
         </div>
       </div>
-      <div className="admin-demo-strip warning festival-schedule-notice">
-        <strong>Frontend scheduling</strong>
-        <span>
-          This demo checks dates in the visitor’s browser. It cannot publish while all browsers are
-          closed; reliable scheduling will require the future backend.
-        </span>
-      </div>
+     <div className="admin-demo-strip festival-schedule-notice">
+  <strong>Automatic scheduling</strong>
+  <span>The campaign appears on the website between the start and end dates you set.</span>
+</div>
       <div className="admin-form-grid">
         <label className="admin-field">
           <span>Start date</span>

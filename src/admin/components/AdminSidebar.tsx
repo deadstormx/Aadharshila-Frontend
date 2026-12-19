@@ -48,7 +48,7 @@ export default function AdminSidebar({ open, collapsed, onClose }: AdminSidebarP
         </div>
         <div className="admin-environment">
           <i />
-          <span>Demo workspace</span>
+          <span>Connected to AADHARSHILA</span>
         </div>
         <nav aria-label="Admin navigation">
           {navigation.map((item) => (
@@ -73,8 +73,8 @@ export default function AdminSidebar({ open, collapsed, onClose }: AdminSidebarP
         <div className="admin-sidebar-foot">
           <span className="admin-nav-icon">WS</span>
           <span className="admin-nav-label">
-            <strong>Frontend demo</strong>
-            <small>Local data only</small>
+            <strong>Aadharshila</strong>
+            <small>Aadharshila</small>
           </span>
         </div>
       </motion.aside>

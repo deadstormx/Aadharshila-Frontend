@@ -95,7 +95,7 @@ export default function AdminTestimonialsPage() {
               <blockquote>“{testimonial.feedback}”</blockquote>
               <div className="admin-testimonial-flags">
                 <span className={testimonial.verified ? "verified" : ""}>
-                  {testimonial.verified ? "Verified review" : "Unverified / Demo"}
+                  {testimonial.verified ? "Verified review" : "Unverified"}
                 </span>
                 <span>{testimonial.demo ? "Demo data" : "Custom entry"}</span>
               </div>
@@ -211,7 +211,7 @@ export default function AdminTestimonialsPage() {
       <AdminModal
         open={deleting !== null}
         title="Delete testimonial?"
-        description="This removes the review from the local demo workspace."
+        description="This cannot be undone."
         confirmLabel="Delete"
         tone="danger"
         onClose={() => setDeleting(null)}

@@ -212,6 +212,6 @@ export const initialCompanySettings: CompanySettings = {
   facebook: "",
   metaTitle: "Aadharshila Construction | Nepal",
   metaDescription: "Thoughtful architecture, engineering and construction in Nepal.",
-  adminName: "Demo Admin",
+  adminName: "Admin",
   adminEmail: "",
 };

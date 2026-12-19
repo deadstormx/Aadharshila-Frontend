@@ -42,7 +42,7 @@ export default function AdminTeamPage() {
 </label>
 <div className="admin-form-grid"><label className="admin-field"><span>Display order</span><input type="number" value={editing.order} onChange={(event) => setEditing({ ...editing, order: Number(event.target.value) })} /></label><label className="admin-field"><span>Visibility</span><select value={editing.publishStatus} onChange={(event) => setEditing({ ...editing, publishStatus: event.target.value as TeamMember["publishStatus"] })}><option>Published</option><option>Draft</option><option>Hidden</option></select></label></div><AdminImageUploader multiple={false} images={profileImage} onChange={(images) => setEditing({ ...editing, image: images[0]?.url ?? "" })} /><button className="admin-button primary" type="submit">Save profile</button></form>}
       </AdminModal>
-      <AdminModal open={deleting !== null} title="Delete team member?" description="This removes the profile from the local demo workspace." confirmLabel="Delete profile" tone="danger" onClose={() => setDeleting(null)} onConfirm={() => { if (deleting) setTeam(team.filter((item) => item.id !== deleting.id)); setDeleting(null); notifyAdmin("Team profile deleted.", "warning"); }} />
+      <AdminModal open={deleting !== null} title="Delete team member?" description="This cannot be undone." confirmLabel="Delete profile" tone="danger" onClose={() => setDeleting(null)} onConfirm={() => { if (deleting) setTeam(team.filter((item) => item.id !== deleting.id)); setDeleting(null); notifyAdmin("Team profile deleted.", "warning"); }} />
     </div>
   );
 }

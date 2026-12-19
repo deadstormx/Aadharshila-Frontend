@@ -181,7 +181,7 @@ const updateStatus = async (inquiryStatus: InquiryStatus) => {
       <AdminModal
         open={deleting !== null}
         title={`Delete inquiry from ${deleting?.customerName ?? "client"}?`}
-        description="This permanently deletes the inquiry."
+        description="This cannot be undone."
         confirmLabel="Delete inquiry"
         tone="danger"
         onClose={() => setDeleting(null)}

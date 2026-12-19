@@ -95,12 +95,15 @@ export default function AdminDashboardPage() {
       .slice(0, 5);
   }, [blogs, inquiries, projects]);
 
+  const hour = new Date().getHours();
+const greeting = hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
+
   return (
     <div className="admin-page">
       <div className="admin-page-heading">
         <div>
           <span className="admin-kicker">WORKSPACE OVERVIEW</span>
-          <h1>Good morning, {settings.adminName || "Demo Admin"}.</h1>
+         <h1>{greeting}, {settings.adminName || "Admin"}.</h1>
           <p>Live overview across projects, services, testimonials, journal posts and inquiries.</p>
         </div>
         <div className="admin-heading-actions">
@@ -112,12 +115,6 @@ export default function AdminDashboardPage() {
           </Link>
         </div>
       </div>
-
-      <div className="admin-demo-strip">
-        <strong>Synced local workspace</strong>
-        <span>All counts and tables below update automatically from localStorage changes.</span>
-      </div>
-
       <section className="admin-stats">
         <DashboardStatCard
           label="Total projects"

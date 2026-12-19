@@ -24,7 +24,6 @@ export default function DashboardStatCard({
     >
       <div>
         <span>{code}</span>
-        <small>DEMO DATA</small>
       </div>
       <strong>{String(value).padStart(2, "0")}</strong>
       <h3>{label}</h3>
