@@ -1,7 +1,7 @@
 import { useMemo } from "react";
-import courtyardImage from "../assets/images/courtyard.png";
-import mixedUseImage from "../assets/images/mixed-use.png";
-import residenceImage from "../assets/images/residence.png";
+import courtyardImage from "../assets/images/courtyard.webp";
+import mixedUseImage from "../assets/images/mixed-use.webp";
+import residenceImage from "../assets/images/residence.webp";
 import ButtonLink from "../components/common/ButtonLink";
 import PageHero from "../components/common/PageHero";
 import { useServicesData } from "../hooks/useCmsData";

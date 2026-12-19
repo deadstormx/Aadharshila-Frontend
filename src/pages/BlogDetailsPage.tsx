@@ -4,7 +4,7 @@ import BlogAuthorInfo from "../components/blog/BlogAuthorInfo";
 import BlogTableOfContents from "../components/blog/BlogTableOfContents";
 import RelatedBlogs from "../components/blog/RelatedBlogs";
 import ButtonLink from "../components/common/ButtonLink";
-import mixedUseImage from "../assets/images/mixed-use.png";
+import mixedUseImage from "../assets/images/mixed-use.webp";
 import { blogAuthors } from "../data/blogsData";
 import { useBlogCategories, useBlogPosts } from "../hooks/useBlogData";
 import { getTableOfContents, sanitizeBlogHtml } from "../utils/blogContent";

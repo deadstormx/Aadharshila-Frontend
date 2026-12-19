@@ -1,4 +1,4 @@
-import mixedUseImage from "../../assets/images/mixed-use.png";
+import mixedUseImage from "../../assets/images/mixed-use.webp";
 import Reveal from "../../components/animations/Reveal";
 import ButtonLink from "../../components/common/ButtonLink";
 import { useWebsiteContentData } from "../../hooks/useCmsData";

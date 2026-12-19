@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import courtyardImage from "../assets/images/courtyard.png";
+import courtyardImage from "../assets/images/courtyard.webp";
 import PageHero from "../components/common/PageHero";
 import { useTeamData, useWebsiteContentData } from "../hooks/useCmsData";
 import CompanyMeaningSection from "../sections/about/CompanyMeaningSection";

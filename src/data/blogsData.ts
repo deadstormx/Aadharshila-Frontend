@@ -1,7 +1,7 @@
-import courtyardImage from "../assets/images/courtyard.png";
-import heroImage from "../assets/images/hero.png";
-import mixedUseImage from "../assets/images/mixed-use.png";
-import residenceImage from "../assets/images/residence.png";
+import courtyardImage from "../assets/images/courtyard.webp";
+import heroImage from "../assets/images/hero.webp";
+import mixedUseImage from "../assets/images/mixed-use.webp";
+import residenceImage from "../assets/images/residence.webp";
 import type { BlogAuthor, BlogPost } from "../types/blog.types";
 
 export const BLOGS_STORAGE_KEY = "aadharshila-blog-posts";

@@ -1,5 +1,5 @@
 import { Link, useLocation, useParams } from "react-router";
-import courtyardImage from "../assets/images/courtyard.png";
+import courtyardImage from "../assets/images/courtyard.webp";
 import SectionHeading from "../components/common/SectionHeading";
 import ProjectCard from "../components/projects/ProjectCard";
 import { useProgressUpdatesData, useProjectsData } from "../hooks/useCmsData";

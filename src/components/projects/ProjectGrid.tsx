@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { useMemo, useState } from "react";
-import courtyardImage from "../../assets/images/courtyard.png";
+import courtyardImage from "../../assets/images/courtyard.webp";
 import { useProjectsData, useWebsiteContentData } from "../../hooks/useCmsData";
 import type { Project, ProjectFilter, ProjectGridProps } from "../../types/project.types";
 import ProjectCard from "./ProjectCard";

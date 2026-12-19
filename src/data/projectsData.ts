@@ -1,7 +1,7 @@
-import courtyardImage from "../assets/images/courtyard.png";
-import heroImage from "../assets/images/hero.png";
-import mixedUseImage from "../assets/images/mixed-use.png";
-import residenceImage from "../assets/images/residence.png";
+import courtyardImage from "../assets/images/courtyard.webp";
+import heroImage from "../assets/images/hero.webp";
+import mixedUseImage from "../assets/images/mixed-use.webp";
+import residenceImage from "../assets/images/residence.webp";
 import type { Project } from "../types/project.types";
 
 export const projects = [

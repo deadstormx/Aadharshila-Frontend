@@ -92,11 +92,14 @@ const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
         }),
       });
 
-      if (!res.ok) {
+         if (!res.ok) {
+        const data = await res.json().catch(() => null);
         setSendError(
           res.status === 429
             ? "Too many attempts. Please try again in 15 minutes."
-            : "We couldn't send your inquiry. Please try again.",
+            : res.status === 400 && data?.message
+              ? data.message
+              : "We couldn't send your inquiry. Please try again.",
         );
         return;
       }

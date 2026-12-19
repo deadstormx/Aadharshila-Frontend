@@ -1,6 +1,6 @@
-import courtyardImage from "../assets/images/courtyard.png";
-import heroImage from "../assets/images/hero.png";
-import mixedUseImage from "../assets/images/mixed-use.png";
+import courtyardImage from "../assets/images/courtyard.webp";
+import heroImage from "../assets/images/hero.webp";
+import mixedUseImage from "../assets/images/mixed-use.webp";
 import type {
   FestivalCampaign,
   FestivalCategory,

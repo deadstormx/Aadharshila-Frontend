@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import courtyardImage from "../../assets/images/courtyard.png";
+import courtyardImage from "../../assets/images/courtyard.webp";
 import Reveal from "../../components/animations/Reveal";
 import Arrow from "../../components/common/Arrow";
 import { useWebsiteContentData } from "../../hooks/useCmsData";

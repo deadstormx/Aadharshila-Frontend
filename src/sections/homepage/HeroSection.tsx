@@ -1,6 +1,6 @@
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
-import defaultHeroImage from "../../assets/images/hero.png";
+import defaultHeroImage from "../../assets/images/hero.webp";
 import ButtonLink from "../../components/common/ButtonLink";
 import FestivalHeroAccent from "../../components/festivals/FestivalHeroAccent";
 import { useWebsiteContentData } from "../../hooks/useCmsData";
