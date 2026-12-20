@@ -4885,3 +4885,301 @@
     animation: none;
   }
 }
+.admin-sidebar.as {
+  padding: 0 14px;
+  background: linear-gradient(180deg, #2a2d27 0%, #202320 100%);
+  scrollbar-width: none;
+}
+.admin-sidebar.as::-webkit-scrollbar {
+  display: none;
+}
+
+/* text that fades and shrinks away when collapsed */
+.as-fade {
+  display: block;
+  max-width: 200px;
+  overflow: hidden;
+  white-space: nowrap;
+  opacity: 1;
+  transition: max-width 0.22s ease, opacity 0.15s ease;
+}
+.is-collapsed .as-fade {
+  max-width: 0;
+  opacity: 0;
+}
+
+/* brand */
+.as-brand {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+  height: 84px;
+  padding: 0 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.as-logo {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 5px;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+}
+.as-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.as-brand-copy strong {
+  display: block;
+  font: 600 11px "Manrope", sans-serif;
+  letter-spacing: 0.16em;
+}
+.as-brand-copy small {
+  display: block;
+  margin-top: 4px;
+  color: rgba(255, 255, 255, 0.42);
+  font-size: 8px;
+  letter-spacing: 0.2em;
+}
+.is-collapsed .as-brand {
+  justify-content: center;
+  gap: 0;
+  padding: 0;
+}
+
+/* status pill */
+.as-status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 34px;
+  margin: 18px 4px 10px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 10px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.as-status i {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4cc38a;
+  animation: as-pulse 2.4s infinite;
+}
+@keyframes as-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(76, 195, 138, 0.55); }
+  70%, 100% { box-shadow: 0 0 0 7px rgba(76, 195, 138, 0); }
+}
+.is-collapsed .as-status {
+  justify-content: center;
+  gap: 0;
+  padding: 0;
+  background: none;
+}
+
+/* navigation */
+.as-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 6px;
+}
+.admin-sidebar.as .as-nav a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 46px;
+  min-height: 0;
+  padding: 0 10px;
+  border-radius: 14px;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: visible;
+  transition: background 0.2s, color 0.2s;
+}
+.admin-sidebar.as .as-nav a::before {
+  display: none;
+}
+.admin-sidebar.as .as-nav a:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+}
+.admin-sidebar.as .as-nav a.active {
+  background: transparent;
+  color: #fff;
+}
+.as-active {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: 14px;
+  background: linear-gradient(90deg, rgba(178, 138, 98, 0.3), rgba(178, 138, 98, 0.1));
+  box-shadow: inset 3px 0 0 var(--admin-accent);
+}
+.as-icon {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  color: rgba(255, 255, 255, 0.7);
+  transition: color 0.2s, transform 0.2s;
+}
+.as-nav a:hover .as-icon {
+  transform: scale(1.1);
+  color: #fff;
+}
+.as-nav a.active .as-icon {
+  color: #d9b48a;
+}
+.as-label {
+  position: relative;
+  z-index: 1;
+}
+.is-collapsed .as-nav a {
+  justify-content: center;
+  gap: 0;
+  padding: 0;
+}
+
+/* group headings become thin dividers when collapsed */
+.as-group {
+  margin: 16px 12px 4px;
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 8px;
+  letter-spacing: 0.16em;
+  white-space: nowrap;
+  transition: margin 0.2s;
+}
+.is-collapsed .as-group {
+  height: 1px;
+  margin: 12px 14px 8px;
+  background: rgba(255, 255, 255, 0.1);
+  font-size: 0;
+}
+
+/* footer */
+.as-foot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto;
+  padding: 16px 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.as-foot-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: rgba(178, 138, 98, 0.16);
+  color: #d9b48a;
+}
+.as-foot strong {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+}
+.as-foot small {
+  display: block;
+  margin-top: 3px;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 9px;
+}
+.is-collapsed .as-foot {
+  justify-content: center;
+  gap: 0;
+  padding-right: 0;
+  padding-left: 0;
+}
+
+/* tooltip (collapsed mode) */
+.as-tip {
+  position: fixed;
+  left: 94px;
+  z-index: 300;
+  padding: 8px 13px;
+  border-radius: 10px;
+  background: #fff;
+  color: #242722;
+  font: 600 12px "Manrope", sans-serif;
+  white-space: nowrap;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+  transform: translateY(-50%);
+  animation: as-tip 0.16s ease;
+}
+.as-tip::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -4px;
+  width: 8px;
+  height: 8px;
+  background: #fff;
+  transform: translateY(-50%) rotate(45deg);
+}
+@keyframes as-tip {
+  from { opacity: 0; transform: translate(-6px, -50%); }
+  to { opacity: 1; transform: translate(0, -50%); }
+}
+
+/* on phones the menu is an overlay, so always show full labels */
+@media (max-width: 900px) {
+  .admin-sidebar.as.is-collapsed .as-fade {
+    max-width: 200px;
+    opacity: 1;
+  }
+  .admin-sidebar.as.is-collapsed .as-nav a {
+    justify-content: flex-start;
+    gap: 14px;
+    padding: 0 10px;
+  }
+  .is-collapsed .as-brand,
+  .is-collapsed .as-foot {
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 0 6px;
+  }
+  .is-collapsed .as-foot {
+    padding: 16px 8px;
+  }
+  .is-collapsed .as-status {
+    justify-content: flex-start;
+    gap: 9px;
+    padding: 0 12px;
+    background: rgba(255, 255, 255, 0.05);
+  }
+  .is-collapsed .as-group {
+    height: auto;
+    margin: 16px 12px 4px;
+    background: none;
+    font-size: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .as-status i,
+  .as-tip {
+    animation: none;
+  }
+}
