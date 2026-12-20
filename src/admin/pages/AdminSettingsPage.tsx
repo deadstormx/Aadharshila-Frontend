@@ -5,6 +5,7 @@ import { useCompanySettingsData } from "../../hooks/useCmsData";
 import ChangePasswordForm from "../components/ChangePasswordForm";
 import type { CompanySettings } from "../types/admin.types";
 import { notifyAdmin } from "../utils/adminNotifications";
+import { api } from "../../lib/api";
 
 type TabKey = "Company" | "Contact" | "Social" | "Achievements" | "Metadata" | "Admin profile" | "Security";
 
@@ -71,8 +72,15 @@ export default function AdminSettingsPage() {
     notifyAdmin("Settings saved.");
   };
 
-  const initials =
+   const initials =
     (draft.adminName || "Admin").split(" ").map((part) => part[0]).join("").slice(0, 2).toUpperCase();
+
+  const signOutEverywhere = async () => {
+    if (!window.confirm("Sign out of every device, including this one?")) return;
+    await api("/auth/logout-all", { method: "POST" });
+    window.localStorage.removeItem("aadharshila-demo-admin-auth");
+    window.location.assign("/admin/login");
+  };
 
   return (
     <div className="admin-page">
@@ -311,7 +319,20 @@ export default function AdminSettingsPage() {
                 </>
               )}
 
-              {tab === "Security" && <ChangePasswordForm />}
+              {tab === "Security" && (
+  <>
+    <ChangePasswordForm />
+    <div className="st-danger">
+      <div>
+        <strong>Sign out everywhere</strong>
+        <p>Ends every active admin session, including this one.</p>
+      </div>
+      <button type="button" onClick={signOutEverywhere}>
+        Sign out of all devices
+      </button>
+    </div>
+  </>
+)}
             </motion.div>
           </AnimatePresence>
 

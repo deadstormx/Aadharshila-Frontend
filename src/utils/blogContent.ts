@@ -30,6 +30,9 @@ export function sanitizeBlogHtml(html: string) {
         (element.tagName === "A" && attribute.name === "href") ||
         (element.tagName === "IMG" && ["src", "alt"].includes(attribute.name));
       if (!allowed || attribute.name.startsWith("on")) element.removeAttribute(attribute.name);
+          if (element.tagName === "IMG" && !/^(https:\/\/|\/)/i.test(element.getAttribute("src") ?? "")) {
+      element.remove();
+    }
     });
 
     if (element.tagName === "A") {

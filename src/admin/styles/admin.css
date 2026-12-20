@@ -5624,3 +5624,29 @@
     width: 100%;
   }
 }
+.st-danger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 36px;
+  padding: 20px 22px;
+  border: 1px solid #f0cfc9;
+  border-radius: 18px;
+  background: #fbf3f1;
+}
+.st-danger strong { color: #8f2f24; font-size: 14px; }
+.st-danger p { margin: 4px 0 0; color: #6f726a; font-size: 12px; }
+.st-danger button {
+  flex: none;
+  height: 42px;
+  padding: 0 20px;
+  border: 1px solid #d64541;
+  border-radius: 999px;
+  background: #fff;
+  color: #8f2f24;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.st-danger button:hover { background: #d64541; color: #fff; }

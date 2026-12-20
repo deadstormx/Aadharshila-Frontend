@@ -1,6 +1,6 @@
 import courtyardImage from "../assets/images/courtyard.webp";
 import residenceImage from "../assets/images/residence.webp";
-import threeAanaConcept from "../assets/images/portfolio/three-aana-concept.png";
+import threeAanaConcept from "../assets/images/portfolio/three-aana-concept.webp";
 import type {
   ArchitecturalDesign,
   CompanyStory,
