@@ -4475,3 +4475,80 @@
 @media (prefers-reduced-motion: reduce) {
   .rp-otp.shake { animation: none; }
 }
+.lp-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 4px 6px 14px;
+  color: #6f726a;
+  font-size: 13px;
+}
+.lp-options a {
+  color: #252622;
+  font-weight: 600;
+}
+.lp-options a:hover {
+  color: #b18a62;
+}
+.lp-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.lp-check input {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  border: 1px solid #ddd5c8;
+  border-radius: 5px;
+  background: #fff;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+.lp-check input:checked {
+  border-color: #b18a62;
+  background: #b18a62;
+}
+.lp-check input:checked::after {
+  content: "✓";
+  color: #fff;
+  font-size: 12px;
+  line-height: 1;
+}
+.lp-spin {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 10px;
+  vertical-align: -2px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: lp-rotate 0.7s linear infinite;
+}
+@keyframes lp-rotate {
+  to { transform: rotate(360deg); }
+}
+.lp-shake {
+  animation: rp-shake 0.4s;
+}
+.lp-foot {
+  display: grid;
+  gap: 6px;
+  margin: 28px 0 0;
+  text-align: center;
+  color: #8a8d85;
+  font-size: 12px;
+}
+.lp-foot a {
+  color: #252622;
+  font-weight: 600;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lp-shake,
+  .lp-spin { animation: none; }
+}
