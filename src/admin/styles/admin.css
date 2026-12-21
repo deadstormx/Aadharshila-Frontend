@@ -5650,3 +5650,16 @@
   cursor: pointer;
 }
 .st-danger button:hover { background: #d64541; color: #fff; }
+
+/* Makes text, cards, tables and buttons inside admin pages a little larger */
+.admin-page {
+  zoom: 1.15;
+}
+
+/* Settings was already designed at a comfortable size */
+.admin-page:has(.st) {
+  zoom: 1;
+}
+.admin-sidebar.as {
+  padding-bottom: 24px;
+}

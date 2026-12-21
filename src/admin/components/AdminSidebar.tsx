@@ -120,15 +120,7 @@ export default function AdminSidebar({ open, collapsed, onClose }: AdminSidebarP
           ))}
         </nav>
 
-        <div className="as-foot">
-          <span className="as-foot-icon">
-            <Icon name="shield" />
-          </span>
-          <span className="as-fade">
-            <strong>Aadharshila</strong>
-            <small>Admin workspace</small>
-          </span>
-        </div>
+      
 
         {tip && (
           <div className="as-tip" style={{ top: tip.top }} role="tooltip">
