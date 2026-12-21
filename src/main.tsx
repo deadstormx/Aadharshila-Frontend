@@ -12,10 +12,27 @@ if (!rootElement) {
 
 const root = ReactDOM.createRoot(rootElement);
 
-loadContent().finally(() => {
-  root.render(
-    <React.StrictMode>
-      <App />
-    </React.StrictMode>,
+function LoadError() {
+  return (
+    <div className="boot boot-error" role="alert">
+      <div className="boot-logo">
+        <img src="/favicon.png" alt="" />
+      </div>
+      <h1>We couldn't load the website</h1>
+      <p>Please check your internet connection and try again.</p>
+      <button className="boot-retry" onClick={() => window.location.reload()}>
+        Try again
+      </button>
+    </div>
   );
-});
+}
+
+loadContent()
+  .then(() =>
+    root.render(
+      <React.StrictMode>
+        <App />
+      </React.StrictMode>,
+    ),
+  )
+  .catch(() => root.render(<LoadError />));

@@ -2,12 +2,13 @@ import { lazy, Suspense, type ComponentType } from "react";
 import { createBrowserRouter, type RouteObject } from "react-router";
 import MainLayout from "../layouts/MainLayout";
 import HomePage from "../pages/HomePage";
+import RouteFallback from "../components/common/RouteFallback";
 
 function lazyRoute(loader: () => Promise<{ default: ComponentType }>) {
   const LazyComponent = lazy(loader);
   return function LazyRouteWrapper() {
     return (
-      <Suspense fallback={null}>
+      <Suspense fallback={<RouteFallback />}>
         <LazyComponent />
       </Suspense>
     );

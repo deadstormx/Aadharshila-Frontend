@@ -11,14 +11,22 @@ const uploaded = new Map<string, string>();
 let queue = Promise.resolve();
 
 export async function loadContent() {
-  try {
-    const data = await api("/content", { signal: AbortSignal.timeout(8000) });
-    cache = data.content;
-    isAdmin = data.isAdmin;
-  } catch (err) {
-    console.error("Could not load content", err);
+  let lastError: unknown;
+
+  // Free hosting can take up to a minute to wake up, so wait longer on each retry
+  for (const timeout of [12_000, 20_000, 30_000]) {
+    try {
+      const data = await api("/content", { signal: AbortSignal.timeout(timeout) });
+      cache = data.content;
+      isAdmin = data.isAdmin;
+      if (!isAdmin) window.localStorage.removeItem("aadharshila-demo-admin-auth");
+      return;
+    } catch (err) {
+      lastError = err;
+      await new Promise((resolve) => setTimeout(resolve, 1500));
+    }
   }
-  if (!isAdmin) window.localStorage.removeItem("aadharshila-demo-admin-auth");
+  throw lastError;
 }
 
 export function readContent<T>(key: string, fallback: T): T {

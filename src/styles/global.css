@@ -5278,3 +5278,32 @@ body:has(.festival-announcement) .site-header {
     animation-delay: 0s !important;
   }
 }
+/* thin loading bar when moving between pages (hidden if the page loads fast) */
+.route-loading {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9000;
+  height: 3px;
+  overflow: hidden;
+  opacity: 0;
+  animation: route-show 0.2s 0.3s forwards;
+}
+.route-loading i {
+  display: block;
+  width: 35%;
+  height: 100%;
+  background: var(--clay);
+  animation: route-slide 1.1s ease-in-out infinite;
+}
+@keyframes route-show { to { opacity: 1; } }
+@keyframes route-slide {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(300%); }
+}
+
+/* soft placeholder while photos download */
+img[loading="lazy"] {
+  background-color: #efe9df;
+}
