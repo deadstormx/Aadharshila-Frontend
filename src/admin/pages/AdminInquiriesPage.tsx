@@ -5,6 +5,8 @@ import AdminModal from "../components/AdminModal";
 import StatusBadge from "../components/StatusBadge";
 import type { AdminInquiry, AdminTableColumn, InquiryStatus } from "../types/admin.types";
 import { notifyAdmin } from "../utils/adminNotifications";
+import { FaWhatsapp } from "react-icons/fa6";
+import { whatsappLink } from "../utils/whatsapp";
 
 const statuses: Array<"All statuses" | InquiryStatus> = [
   "All statuses",
@@ -14,6 +16,24 @@ const statuses: Array<"All statuses" | InquiryStatus> = [
   "Completed",
   "Archived",
 ];
+
+function InquiryActions({ inquiry, onChat }: { inquiry: AdminInquiry; onChat: () => void }) {
+  const chat = whatsappLink(inquiry.phone, inquiry.customerName, inquiry.service);
+  return (
+    <div className="admin-inquiry-actions">
+      {chat ? (
+        <a className="admin-wa" href={chat} target="_blank" rel="noopener noreferrer" onClick={onChat}>
+          <FaWhatsapp aria-hidden="true" /> Chat on WhatsApp
+        </a>
+      ) : (
+        <span className="admin-wa-note">This phone number can't open WhatsApp.</span>
+      )}
+      <a className="admin-mail" href={`mailto:${inquiry.email}`}>
+        Reply by email
+      </a>
+    </div>
+  );
+}
 
 export default function AdminInquiriesPage() {
   const { inquiries, updateStatus: saveStatus, remove } = useInquiries();
@@ -71,16 +91,34 @@ const updateStatus = async (inquiryStatus: InquiryStatus) => {
       key: "actions",
       label: "",
       className: "actions",
-      render: (row) => (
-        <div className="admin-row-actions">
-          <button className="admin-table-link" onClick={() => setSelected(row)}>
-            Open →
-          </button>
-          <button className="danger-link" onClick={() => setDeleting(row)}>
-            Delete
-          </button>
-        </div>
-      ),
+      render: (row) => {
+        const chat = whatsappLink(row.phone, row.customerName, row.service);
+        return (
+          <div className="admin-row-actions">
+            {chat && (
+              <a
+                className="admin-wa-icon"
+                href={chat}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Chat with ${row.customerName} on WhatsApp`}
+                title="Chat on WhatsApp"
+                onClick={() => {
+                  if (row.status === "New") void saveStatus(row.id, "Contacted");
+                }}
+              >
+                <FaWhatsapp aria-hidden="true" />
+              </a>
+            )}
+            <button className="admin-table-link" onClick={() => setSelected(row)}>
+              Open →
+            </button>
+            <button className="danger-link" onClick={() => setDeleting(row)}>
+              Delete
+            </button>
+          </div>
+        );
+      },
     },
   ];
 
@@ -145,7 +183,9 @@ const updateStatus = async (inquiryStatus: InquiryStatus) => {
               </div>
               <div>
                 <dt>Phone</dt>
-                <dd>{selected.phone}</dd>
+                <dd>
+  <a href={`tel:${selected.phone}`}>{selected.phone}</a>
+</dd>
               </div>
               <div>
                 <dt>Service</dt>
@@ -164,6 +204,12 @@ const updateStatus = async (inquiryStatus: InquiryStatus) => {
               <span>MESSAGE</span>
               <p>{selected.message}</p>
             </div>
+            <InquiryActions
+  inquiry={selected}
+  onChat={() => {
+    if (selected.status === "New") void updateStatus("Contacted");
+  }}
+/>
             <label className="admin-field">
               <span>Update inquiry status</span>
               <select

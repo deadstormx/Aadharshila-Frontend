@@ -5661,3 +5661,63 @@
 .admin-sidebar.as {
   padding-bottom: 24px;
 }
+
+.admin-inquiry-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 20px 0;
+}
+.admin-wa,
+.admin-mail {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+}
+.admin-wa {
+  background: #25d366;
+  color: #fff;
+}
+.admin-wa:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(37, 211, 102, 0.35);
+}
+.admin-wa svg {
+  font-size: 18px;
+}
+.admin-mail {
+  border: 1px solid var(--admin-line);
+  background: #fff;
+  color: var(--admin-ink);
+}
+.admin-mail:hover {
+  border-color: var(--admin-accent);
+  background: #f6f4ef;
+}
+.admin-wa-note {
+  color: var(--admin-muted);
+  font-size: 12px;
+}
+.admin-wa-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #e8f8ee;
+  color: #1da851;
+  font-size: 16px;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+.admin-wa-icon:hover {
+  background: #25d366;
+  color: #fff;
+  transform: scale(1.1);
+}
