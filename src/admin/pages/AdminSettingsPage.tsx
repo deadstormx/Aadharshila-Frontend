@@ -6,6 +6,7 @@ import ChangePasswordForm from "../components/ChangePasswordForm";
 import type { CompanySettings } from "../types/admin.types";
 import { notifyAdmin } from "../utils/adminNotifications";
 import { api } from "../../lib/api";
+import {ADMIN_LOGIN_PATH} from "../../config/adminPaths";
 
 type TabKey = "Company" | "Contact" | "Social" | "Achievements" | "Metadata" | "Admin profile" | "Security";
 
@@ -79,7 +80,7 @@ export default function AdminSettingsPage() {
     if (!window.confirm("Sign out of every device, including this one?")) return;
     await api("/auth/logout-all", { method: "POST" });
     window.localStorage.removeItem("aadharshila-demo-admin-auth");
-    window.location.assign("/admin/login");
+    window.location.assign(ADMIN_LOGIN_PATH);
   };
 
   return (

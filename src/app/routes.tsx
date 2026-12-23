@@ -1,3 +1,4 @@
+import { ADMIN_LOGIN_PATH, ADMIN_RESET_PATH } from "../config/adminPaths";
 import { lazy, Suspense, type ComponentType } from "react";
 import { createBrowserRouter, type RouteObject } from "react-router";
 import MainLayout from "../layouts/MainLayout";
@@ -67,11 +68,11 @@ const NotFoundPage = lazyRoute(() => import("../pages/NotFoundPage"));
 
 const routes: RouteObject[] = [
   {
-    path: "/admin/login",
+    path: ADMIN_LOGIN_PATH,
     Component: AdminLoginPage,
   },
   {
-    path: "/admin/reset-password",
+    path: ADMIN_RESET_PATH,
     Component: AdminResetPasswordPage,
   },
   {

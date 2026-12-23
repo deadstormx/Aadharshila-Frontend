@@ -7,6 +7,7 @@ import AdminSidebar from "../components/AdminSidebar";
 import { useAdminAuth } from "../hooks/useAdminAuth";
 import type { AdminToastDetail } from "../utils/adminNotifications";
 import "../styles/admin.css";
+import { ADMIN_LOGIN_PATH, HIDE_ADMIN } from "../../config/adminPaths"
 
 export default function AdminLayout() {
   const { isAuthenticated } = useAdminAuth();
@@ -26,7 +27,11 @@ export default function AdminLayout() {
   }, []);
 
   if (!isAuthenticated) {
-    return <Navigate to="/admin/login" replace state={{ from: pathname }} />;
+    return HIDE_ADMIN ? (
+  <Navigate to="/404" replace />
+) : (
+  <Navigate to={ADMIN_LOGIN_PATH} replace state={{ from: pathname }} />
+);
   }
 
   return (

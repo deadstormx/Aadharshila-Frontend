@@ -6,6 +6,7 @@ import logo from "../../assets/images/logo.png";
 import { api } from "../../lib/api";
 import { useAdminAuth } from "../hooks/useAdminAuth";
 import "../styles/admin.css";
+import { ADMIN_RESET_PATH } from "../../config/adminPaths";
 
 interface LoginLocationState {
   from?: string;
@@ -220,7 +221,7 @@ export default function AdminLoginPage() {
                       <input type="checkbox" checked={remember} onChange={(event) => setRemember(event.target.checked)} />
                       Remember me
                     </label>
-                    <Link to="/admin/reset-password">Forgot password?</Link>
+                    <Link to={ADMIN_RESET_PATH}>Forgot password?</Link>
                   </motion.div>
 
                   {error && (

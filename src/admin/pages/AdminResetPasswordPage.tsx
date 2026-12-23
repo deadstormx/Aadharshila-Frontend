@@ -5,6 +5,8 @@ import heroImage from "../../assets/images/hero.webp";
 import logo from "../../assets/images/logo.png";
 import { api } from "../../lib/api";
 import "../styles/admin.css";
+import {ADMIN_LOGIN_PATH} from "../../config/adminPaths";
+import { useNoIndex } from "../hooks/useNoIndex";
 
 type Step = "email" | "otp" | "password" | "done";
 
@@ -28,6 +30,7 @@ const LockIcon = () => (
 );
 
 export default function AdminResetPasswordPage() {
+    useNoIndex();
   const [step, setStep] = useState<Step>("email");
   const [email, setEmail] = useState("");
   const [digits, setDigits] = useState(EMPTY);
@@ -56,7 +59,7 @@ export default function AdminResetPasswordPage() {
     if (step !== "done") return;
     const id = window.setTimeout(() => {
       window.localStorage.removeItem("aadharshila-demo-admin-auth");
-      navigate("/admin/login", { replace: true });
+      navigate(ADMIN_LOGIN_PATH, { replace: true });
     }, 2400);
     return () => window.clearTimeout(id);
   }, [step, navigate]);
@@ -302,7 +305,7 @@ export default function AdminResetPasswordPage() {
                   )}
 
                   <p className="rp-back">
-                    Don't want to change password? <Link to="/admin/login">Sign in</Link>
+                  Don't want to change password? <Link to={ADMIN_LOGIN_PATH}>Sign in</Link>
                   </p>
                 </form>
               )}

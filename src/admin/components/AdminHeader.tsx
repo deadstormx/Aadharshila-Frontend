@@ -4,6 +4,7 @@ import { Link, useNavigate } from "react-router";
 import { useCompanySettingsData } from "../../hooks/useCmsData";
 import { useInquiries } from "../../hooks/useInquiries";
 import { useAdminAuth } from "../hooks/useAdminAuth";
+import { ADMIN_LOGIN_PATH } from "../../config/adminPaths";
 
 interface AdminHeaderProps {
   onMenuClick: () => void;
@@ -130,9 +131,9 @@ export default function AdminHeader({ onMenuClick, onCollapseClick }: AdminHeade
     }
   };
 
-  const handleLogout = () => {
+   const handleLogout = () => {
     logout();
-    navigate("/admin/login");
+    navigate(ADMIN_LOGIN_PATH);
   };
 
   return (
