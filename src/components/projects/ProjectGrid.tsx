@@ -60,13 +60,21 @@ export default function ProjectGrid({ limit }: ProjectGridProps) {
   return (
     <>
       <div className="filters" aria-label="Project filters">
-        {filters.map((item) => (
+                      {filters.map((item) => (
           <button
             key={item}
             className={item === filter ? "active" : ""}
+            aria-pressed={item === filter}
             onClick={() => setFilter(item)}
           >
-            {item}
+            {item === filter && (
+              <motion.i
+                layoutId="filter-pill-projects"
+                className="filter-pill"
+                transition={reducedMotion ? { duration: 0 } : { type: "spring", stiffness: 420, damping: 34 }}
+              />
+            )}
+            <span>{item}</span>
           </button>
         ))}
       </div>

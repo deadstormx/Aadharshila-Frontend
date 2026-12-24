@@ -1,3 +1,4 @@
+import { motion } from "framer-motion";
 import { useState } from "react";
 import { Link } from "react-router";
 import PageHero from "../components/common/PageHero";
@@ -21,7 +22,23 @@ export default function ArchitecturalDesignsPage() {
       />
       <section className="design-index section">
         <div className="filters">
-          {categories.map((category) => <button key={category} className={filter === category ? "active" : ""} onClick={() => setFilter(category)}>{category}</button>)}
+         {categories.map((category) => (
+  <button
+    key={category}
+    className={filter === category ? "active" : ""}
+    aria-pressed={filter === category}
+    onClick={() => setFilter(category)}
+  >
+    {filter === category && (
+      <motion.i
+        layoutId="filter-pill-designs"
+        className="filter-pill"
+        transition={{ type: "spring", stiffness: 420, damping: 34 }}
+      />
+    )}
+    <span>{category}</span>
+  </button>
+))}
         </div>
         <div className="design-grid">
           {published.map((design, index) => (
