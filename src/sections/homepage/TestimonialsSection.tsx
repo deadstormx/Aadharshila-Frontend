@@ -110,7 +110,7 @@ export default function TestimonialsSection() {
                 ×
               </button>
 
-              <div className="voice-portrait">
+              <div className={`voice-portrait${selected.photoCutout ? " cutout" : ""}`}>
                 {selected.photo ? (
                   <img src={selected.photo} alt={selected.clientName} />
                 ) : (

@@ -56,6 +56,7 @@ export interface AdminTestimonial {
   feedback: string;
   photo: string;
     location?: string;
+      photoCutout?: boolean;
   publishStatus: PublishStatus;
   verified: boolean;
   demo: boolean;

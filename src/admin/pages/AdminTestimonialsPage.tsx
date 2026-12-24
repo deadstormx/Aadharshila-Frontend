@@ -13,6 +13,7 @@ const emptyTestimonial: AdminTestimonial = {
   feedback: "",
   photo: "",
     location: "",
+      photoCutout: false,
   publishStatus: "Draft",
   verified: false,
   demo: false,
@@ -201,6 +202,18 @@ export default function AdminTestimonialsPage() {
               images={photoImages}
               onChange={(images) => setEditing({ ...editing, photo: images[0]?.url ?? "" })}
             />
+            <label className="admin-switch">
+  <input
+    type="checkbox"
+    checked={editing.photoCutout ?? false}
+    onChange={(event) => setEditing({ ...editing, photoCutout: event.target.checked })}
+  />
+  <span />
+  <div>
+    <strong>Background removed</strong>
+    <small>Tick this if the photo is a cut-out with a transparent background</small>
+  </div>
+</label>
             {error && <p className="admin-form-error">{error}</p>}
             <button className="admin-button primary" type="submit">
               Save testimonial
