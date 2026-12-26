@@ -5,6 +5,7 @@ import { useCompanySettingsData } from "../../hooks/useCmsData";
 import { useInquiries } from "../../hooks/useInquiries";
 import { useAdminAuth } from "../hooks/useAdminAuth";
 import { ADMIN_LOGIN_PATH } from "../../config/adminPaths";
+import { useLocalStorage } from "../hooks/useLocalStorage";
 
 interface AdminHeaderProps {
   onMenuClick: () => void;
@@ -60,6 +61,7 @@ const popup = {
   transition: { duration: 0.18, ease: "easeOut" as const },
 };
 
+const EMPTY_NOTES = { seen: [] as string[], read: [] as string[] };
 export default function AdminHeader({ onMenuClick, onCollapseClick }: AdminHeaderProps) {
   const [menu, setMenu] = useState<"bell" | "profile" | null>(null);
   const [query, setQuery] = useState("");
@@ -73,8 +75,33 @@ export default function AdminHeader({ onMenuClick, onCollapseClick }: AdminHeade
   const searchBox = useRef<HTMLDivElement>(null);
   const actions = useRef<HTMLDivElement>(null);
 
-  const newInquiries = inquiries.filter((item) => item.status === "New");
-  const count = newInquiries.length;
+    const [notes, setNotes] = useLocalStorage("aadharshila-admin-notifications", EMPTY_NOTES);
+  const readSet = new Set(notes.read);
+  const seenSet = new Set(notes.seen);
+  const latest = inquiries.slice(0, 6);
+  const unreadCount = inquiries.filter((item) => !readSet.has(item.id)).length;
+  const badgeCount = inquiries.filter((item) => !seenSet.has(item.id)).length;
+
+  const saveNotes = (next: { seen: string[]; read: string[] }) => {
+    const existing = new Set(inquiries.map((item) => item.id));
+    setNotes({
+      seen: next.seen.filter((id) => existing.has(id)),
+      read: next.read.filter((id) => existing.has(id)),
+    });
+  };
+
+  const toggleBell = () => {
+    const opening = menu !== "bell";
+    setMenu(opening ? "bell" : null);
+    // opening the bell clears the red number
+    if (opening && badgeCount > 0) saveNotes({ ...notes, seen: inquiries.map((item) => item.id) });
+  };
+
+  const markRead = (ids: string[]) =>
+    saveNotes({
+      seen: [...new Set([...notes.seen, ...ids])],
+      read: [...new Set([...notes.read, ...ids])],
+    });
   const adminName = settings.adminName || "Admin";
   const initials = adminName.split(" ").map((part) => part[0]).join("").slice(0, 2).toUpperCase();
   const isMac = typeof navigator !== "undefined" && /Mac/i.test(navigator.platform);
@@ -194,15 +221,15 @@ export default function AdminHeader({ onMenuClick, onCollapseClick }: AdminHeade
           <span>View website</span>
         </Link>
 
-        <div className="ah-anchor">
+               <div className="ah-anchor">
           <button
-            className={`ah-bell${count > 0 ? " ring" : ""}`}
-            aria-label={`${count} new inquiries`}
+            className={`ah-bell${badgeCount > 0 ? " ring" : ""}`}
+            aria-label={`${badgeCount} new notifications`}
             aria-expanded={menu === "bell"}
-            onClick={() => setMenu(menu === "bell" ? null : "bell")}
+            onClick={toggleBell}
           >
             <BellIcon />
-            {count > 0 && <span className="ah-badge">{count > 9 ? "9+" : count}</span>}
+            {badgeCount > 0 && <span className="ah-badge">{badgeCount > 9 ? "9+" : badgeCount}</span>}
           </button>
 
           <AnimatePresence>
@@ -210,23 +237,42 @@ export default function AdminHeader({ onMenuClick, onCollapseClick }: AdminHeade
               <motion.div className="ah-pop ah-notes" {...popup}>
                 <div className="ah-pop-head">
                   <strong>Notifications</strong>
-                  <span>{count} new</span>
-                </div>
-                {count === 0 ? (
-                  <p className="ah-empty">You're all caught up. 🎉</p>
-                ) : (
-                  newInquiries.slice(0, 4).map((item) => (
-                    <button key={item.id} onClick={() => go("/admin/inquiries")}>
-                      <i>{item.customerName.charAt(0)}</i>
-                      <span>
-                        <b>{item.customerName}</b>
-                        <small>
-                          {item.service} · {item.submittedAt}
-                        </small>
-                      </span>
+                  {unreadCount > 0 ? (
+                    <button type="button" className="ah-markall" onClick={() => markRead(inquiries.map((item) => item.id))}>
+                      Mark all as read
                     </button>
-                  ))
+                  ) : (
+                    <span>All read</span>
+                  )}
+                </div>
+
+                {latest.length === 0 ? (
+                  <p className="ah-empty">No inquiries yet.</p>
+                ) : (
+                  latest.map((item) => {
+                    const unread = !readSet.has(item.id);
+                    return (
+                      <button
+                        key={item.id}
+                        className={unread ? "unread" : ""}
+                        onClick={() => {
+                          markRead([item.id]);
+                          go("/admin/inquiries");
+                        }}
+                      >
+                        <i>{item.customerName.charAt(0)}</i>
+                        <span>
+                          <b>{item.customerName}</b>
+                          <small>
+                            {item.service} · {item.submittedAt}
+                          </small>
+                        </span>
+                        {unread && <em aria-label="Unread" />}
+                      </button>
+                    );
+                  })
                 )}
+
                 <button className="ah-all" onClick={() => go("/admin/inquiries")}>
                   View all inquiries →
                 </button>

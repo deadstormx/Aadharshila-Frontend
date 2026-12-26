@@ -23,8 +23,14 @@ export function useInquiries() {
 
   useEffect(() => {
     load();
+    const timer = window.setInterval(load, 60_000);
     window.addEventListener("inquiries-changed", load);
-    return () => window.removeEventListener("inquiries-changed", load);
+    window.addEventListener("focus", load);
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener("inquiries-changed", load);
+      window.removeEventListener("focus", load);
+    };
   }, [load]);
 
   const change = async (id: string, options: RequestInit) => {
