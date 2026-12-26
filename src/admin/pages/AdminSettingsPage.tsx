@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
 import logo from "../../assets/images/logo.png";
 import { useCompanySettingsData } from "../../hooks/useCmsData";
 import ChangePasswordForm from "../components/ChangePasswordForm";
@@ -83,6 +83,25 @@ export default function AdminSettingsPage() {
     window.location.assign(ADMIN_LOGIN_PATH);
   };
 
+   const pickPhoto = (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      notifyAdmin("Please choose an image file.", "warning");
+      return;
+    }
+    if (file.size > 8 * 1024 * 1024) {
+      notifyAdmin("Please choose a photo under 8 MB.", "warning");
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === "string") update("adminPhoto", reader.result);
+    };
+    reader.readAsDataURL(file);
+  };
+  
   return (
     <div className="admin-page">
       <div className="admin-page-heading compact">
@@ -299,13 +318,28 @@ export default function AdminSettingsPage() {
 
               {tab === "Admin profile" && (
                 <>
-                  <div className="st-profile">
-                    <span>{initials || "AD"}</span>
-                    <div>
-                      <strong>{draft.adminName || "Admin"}</strong>
-                      <small>Administrator</small>
-                    </div>
-                  </div>
+                <div className="st-profile">
+  <label className="st-avatar" title="Change photo">
+    {draft.adminPhoto ? <img src={draft.adminPhoto} alt="" /> : <b>{initials || "AD"}</b>}
+    <em>Change</em>
+    <input type="file" accept="image/*" onChange={pickPhoto} hidden />
+  </label>
+  <div>
+    <strong>{draft.adminName || "Admin"}</strong>
+    <small>Administrator</small>
+    <div className="st-profile-actions">
+      <label className="st-photo-btn">
+        {draft.adminPhoto ? "Change photo" : "Upload photo"}
+        <input type="file" accept="image/*" onChange={pickPhoto} hidden />
+      </label>
+      {draft.adminPhoto && (
+        <button type="button" onClick={() => update("adminPhoto", "")}>
+          Remove
+        </button>
+      )}
+    </div>
+  </div>
+</div>
                   <div className="admin-form-grid">
                     <label className="admin-field">
                       <span>Display name</span>

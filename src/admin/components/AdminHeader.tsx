@@ -287,7 +287,9 @@ export default function AdminHeader({ onMenuClick, onCollapseClick }: AdminHeade
             onClick={() => setMenu(menu === "profile" ? null : "profile")}
             aria-expanded={menu === "profile"}
           >
-            <span className="ah-avatar">{initials || "AD"}</span>
+            <span className="ah-avatar">
+  {settings.adminPhoto ? <img src={settings.adminPhoto} alt="" /> : initials || "AD"}
+</span>
             <span className="ah-profile-copy">
               <strong>{adminName}</strong>
               <small>Administrator</small>
